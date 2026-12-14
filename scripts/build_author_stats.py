@@ -257,7 +257,7 @@ AUTHOR_CORPORA: list[dict[str, Any]] = [
         "era": "1775–1817 · Georgian Comedy of Manners",
         "works": "Pride and Prejudice, Emma, Sense and Sensibility",
         "accent": "#3b6e5c",
-        "packId": None,
+        "packId": "jane-austen",
         "texts": [
             """
             It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in
@@ -291,7 +291,7 @@ AUTHOR_CORPORA: list[dict[str, Any]] = [
         "era": "1797–1851 · Gothic & Romantic Speculative",
         "works": "Frankenstein; or, The Modern Prometheus",
         "accent": "#485460",
-        "packId": None,
+        "packId": "mary-shelley",
         "texts": [
             """
             It was on a dreary night of November that I beheld the accomplishment of my toils. With an anxiety
@@ -323,7 +323,7 @@ AUTHOR_CORPORA: list[dict[str, Any]] = [
         "era": "1819–1891 · Maritime Romanticism",
         "works": "Moby-Dick; or, The Whale",
         "accent": "#22577a",
-        "packId": None,
+        "packId": "herman-melville",
         "texts": [
             """
             Call me Ishmael. Some years ago, never mind how long precisely, having little or no money in my purse,

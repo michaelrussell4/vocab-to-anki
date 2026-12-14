@@ -53,7 +53,8 @@ export interface CompactDictFile {
 export interface StarterPackMeta {
   id: string;
   title: string;
-  category: 'author' | 'grade';
+  category: 'author' | 'grade' | 'mini';
+  size?: 'full' | 'mini';
   subtitle: string;
   description: string;
   deckName: string;
@@ -73,7 +74,8 @@ export interface StarterPackRawEntry {
 export interface StarterPackData {
   id: string;
   title: string;
-  category: 'author' | 'grade';
+  category: 'author' | 'grade' | 'mini';
+  size?: 'full' | 'mini';
   subtitle: string;
   description: string;
   deckName: string;

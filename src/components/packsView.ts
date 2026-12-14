@@ -10,7 +10,7 @@ export interface PacksCallbacks {
 
 export function createPacksView(container: HTMLElement, callbacks: PacksCallbacks): void {
   let packs: StarterPackMeta[] = [];
-  let filter: 'all' | 'author' | 'grade' = 'all';
+  let filter: 'all' | 'author' | 'grade' | 'mini' = 'all';
   let loading = true;
   let errorMsg = '';
   let busyPackId: string | null = null;
@@ -27,7 +27,13 @@ export function createPacksView(container: HTMLElement, callbacks: PacksCallback
     }
 
     const visiblePacks =
-      filter === 'all' ? packs : packs.filter((pack) => pack.category === filter);
+      filter === 'all'
+        ? packs
+        : filter === 'mini'
+          ? packs.filter((pack) => pack.size === 'mini' || pack.category === 'mini')
+          : packs.filter((pack) => pack.category === filter);
+
+    const quickCount = packs.filter((p) => p.size === 'mini' || p.category === 'mini').length;
 
     container.innerHTML = `
       <div class="panel-card">
@@ -48,6 +54,9 @@ export function createPacksView(container: HTMLElement, callbacks: PacksCallback
             <button type="button" class="pill-btn ${filter === 'grade' ? 'is-active' : ''}" data-pack-filter="grade">
               Grades 5–12
             </button>
+            <button type="button" class="pill-btn ${filter === 'mini' ? 'is-active' : ''}" data-pack-filter="mini">
+              Quick Packs (${quickCount})
+            </button>
           </div>
         </div>
       </div>
@@ -56,12 +65,19 @@ export function createPacksView(container: HTMLElement, callbacks: PacksCallback
         ${visiblePacks
           .map((pack) => {
             const isBusy = busyPackId === pack.id;
+            const categoryLabel =
+              pack.category === 'author'
+                ? 'Literary Author'
+                : pack.category === 'grade'
+                  ? 'Grade Level'
+                  : 'Thematic Sprint';
+            const sizeBadge = pack.size === 'mini' ? ' · Quick Pack' : '';
             return `
               <article class="pack-card" style="--pack-accent:${escapeHtml(pack.accent)}">
                 <div>
                   <div class="pack-meta-row">
-                    <span class="pack-tag">${pack.category === 'author' ? 'Literary Author' : 'Grade Level'}</span>
-                    <span class="pack-count">${pack.wordCount} cards</span>
+                    <span class="pack-tag">${categoryLabel}</span>
+                    <span class="pack-count">${pack.wordCount} cards${sizeBadge}</span>
                   </div>
                   <h3 class="pack-title">${escapeHtml(pack.title)}</h3>
                   <p class="pack-subtitle">${escapeHtml(pack.subtitle)}</p>
@@ -106,7 +122,7 @@ export function createPacksView(container: HTMLElement, callbacks: PacksCallback
 
     const filterBtn = target.closest<HTMLElement>('[data-pack-filter]');
     if (filterBtn?.dataset.packFilter) {
-      filter = filterBtn.dataset.packFilter as 'all' | 'author' | 'grade';
+      filter = filterBtn.dataset.packFilter as 'all' | 'author' | 'grade' | 'mini';
       render();
       return;
     }
