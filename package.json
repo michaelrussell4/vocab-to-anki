@@ -1,0 +1,23 @@
+{
+  "name": "vocab-to-anki-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "data:build": "python scripts/build_dict.py && python scripts/build_author_stats.py"
+  },
+  "dependencies": {
+    "ankipack": "^0.3.2",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@types/sql.js": "^1.4.9",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.5"
+  }
+}

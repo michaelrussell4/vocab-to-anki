@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Vocab-to-Anki Studio — Static, zero-backend, ad-free vocabulary lookup and client-side Anki .apkg flashcard generator."
+    />
+    <title>Vocab-to-Anki Studio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c4a7c'/%3E%3Cpath d='M8 9.5C8 8.67 8.67 8 9.5 8H15c.55 0 1 .45 1 1v14.5c0 .28-.22.5-.5.5-.15 0-.3-.07-.4-.18C13.9 22.6 12.1 22 9.5 22H8V9.5zm16 0c0-.83-.67-1.5-1.5-1.5H17c-.55 0-1 .45-1 1v14.5c0 .28.22.5.5.5.15 0 .3-.07.4-.18C18.1 22.6 19.9 22 22.5 22H24V9.5z' fill='%23faf8f5'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">V</div>
+            <div>
+              <h1 class="brand-title">Vocab-to-Anki Studio</h1>
+              <p class="brand-subtitle">Local-first lexicon · Client-side <code>.apkg</code> compiler · Zero tracking</p>
+            </div>
+          </div>
+
+          <div class="header-controls">
+            <nav class="tab-nav" role="tablist" aria-label="Studio sections">
+              <button
+                type="button"
+                class="tab-btn is-active"
+                role="tab"
+                id="tab-studio"
+                aria-selected="true"
+                aria-controls="panel-studio"
+                data-tab="studio"
+              >
+                Word Studio
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                id="tab-packs"
+                aria-selected="false"
+                aria-controls="panel-packs"
+                data-tab="packs"
+              >
+                Starter Packs
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                id="tab-stats"
+                aria-selected="false"
+                aria-controls="panel-stats"
+                data-tab="stats"
+              >
+                Author Lexicon Stats
+              </button>
+            </nav>
+
+            <button
+              type="button"
+              id="theme-toggle"
+              class="icon-btn"
+              aria-label="Toggle color theme"
+              title="Toggle light/dark theme"
+            >
+              <span id="theme-icon" aria-hidden="true">☾</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container main-content">
+        <section
+          id="panel-studio"
+          role="tabpanel"
+          aria-labelledby="tab-studio"
+          class="tab-panel"
+        ></section>
+
+        <section
+          id="panel-packs"
+          role="tabpanel"
+          aria-labelledby="tab-packs"
+          class="tab-panel"
+          hidden
+        ></section>
+
+        <section
+          id="panel-stats"
+          role="tabpanel"
+          aria-labelledby="tab-stats"
+          class="tab-panel"
+          hidden
+        ></section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p>
+            100% static browser app · Local dictionary checked first, falling back to
+            <code>freedictionaryapi.com</code> only on cache miss · No cookies, analytics, or backend.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
